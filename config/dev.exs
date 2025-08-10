@@ -2,10 +2,10 @@ import Config
 
 # Configure your database
 config :stream_kit, StreamKit.Repo,
-  username: "postgres",
-  password: "postgres",
+  database: "streamkit",
+  username: "streamkit",
+  password: "streamkit",
   hostname: "localhost",
-  database: "stream_kit_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
   pool_size: 10

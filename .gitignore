@@ -35,3 +35,5 @@ stream_kit-*.tar
 npm-debug.log
 /assets/node_modules/
 
+# Startup script with env variables
+start.sh

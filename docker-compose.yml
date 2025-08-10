@@ -1,0 +1,11 @@
+services:
+  database:
+    image: postgres
+    container_name: stream-kit-database
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: streamkit
+      POSTGRES_USER: streamkit
+      POSTGRES_PASSWORD: streamkit
+    ports:
+      - "5432:5432"
