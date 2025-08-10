@@ -1,5 +1,6 @@
 defmodule StreamKitWeb.AuthController do
   use StreamKitWeb, :controller
+  alias StreamKit.Streamers
   alias Plug.Conn
   require Logger
 
@@ -21,11 +22,18 @@ defmodule StreamKitWeb.AuthController do
   end
 
   def callback(%Conn{assigns: %{ueberauth_auth: %Ueberauth.Auth{} = auth}} = conn, _params) do
-    dbg(auth)
+    with {:ok, streamer} <- Streamers.from_twitch_auth(auth) do
+      conn
+      |> clear_session()
+      |> put_session(:streamer_id, streamer.id)
+      |> redirect(to: ~p"/app/dashboard")
+    else
+      {:error, reason} ->
+        Logger.error("Error creating streamer from Twitch auth: #{reason}")
 
-    conn
-    |> clear_session()
-    |> put_session(:user_id, "1234")
-    |> redirect(to: ~p"/dashboard")
+        conn
+        |> put_flash(:error, "There was an error when signing in with Twitch")
+        |> redirect(to: ~p"/")
+    end
   end
 end

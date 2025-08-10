@@ -1,4 +1,5 @@
 defmodule StreamKitWeb.Router do
+  alias StreamKitWeb.StreamerAuth
   use StreamKitWeb, :router
 
   pipeline :browser do
@@ -9,9 +10,9 @@ defmodule StreamKitWeb.Router do
     plug :protect_from_forgery
     plug :put_secure_browser_headers
   end
-  
+
   pipeline :auth do
-    plug ""
+    plug StreamerAuth
   end
 
   pipeline :api do
@@ -28,6 +29,8 @@ defmodule StreamKitWeb.Router do
 
   scope "/app", StreamKitWeb do
     pipe_through [:browser, :auth]
+
+    get "/dashboard", DashboardController, :index
   end
 
   # Other scopes may use custom stacks.

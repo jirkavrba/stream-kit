@@ -54,7 +54,11 @@ config :phoenix, :json_library, Jason
 # Configure OAuth setup for Twitch
 config :ueberauth, Ueberauth,
   providers: [
-    twitch: {Ueberauth.Strategy.Twitch, []}
+    twitch:
+      {Ueberauth.Strategy.Twitch,
+       [
+         default_scope: "user:read:chat"
+       ]}
   ]
 
 config :ueberauth, Ueberauth.Strategy.Twitch.OAuth,
