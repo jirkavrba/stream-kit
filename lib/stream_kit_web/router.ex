@@ -1,6 +1,6 @@
 defmodule StreamKitWeb.Router do
-  alias StreamKitWeb.StreamerAuth
   use StreamKitWeb, :router
+  alias StreamKitWeb.StreamerAuth
 
   pipeline :browser do
     plug :accepts, ["html"]
@@ -25,12 +25,16 @@ defmodule StreamKitWeb.Router do
     get "/", AuthController, :login
     get "/auth/:provider", AuthController, :request
     get "/auth/:provider/callback", AuthController, :callback
+
+    live "/share/overlay/:token", LiveViews.OverlayLive
   end
 
   scope "/app", StreamKitWeb do
     pipe_through [:browser, :auth]
 
     get "/dashboard", DashboardController, :index
+
+    post "/overlay/create", OverlayController, :create
   end
 
   # Other scopes may use custom stacks.

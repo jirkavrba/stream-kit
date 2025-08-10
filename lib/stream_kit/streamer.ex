@@ -16,6 +16,8 @@ defmodule StreamKit.Streamer do
     field :access_token, :string
     field :access_token_expiration, :utc_datetime
 
+    has_many :overlays, StreamKit.StreamOverlay
+
     timestamps(type: :utc_datetime)
   end
 

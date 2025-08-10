@@ -12,6 +12,7 @@ defmodule StreamKitWeb.StreamerAuth do
          {:ok, streamer} <- Streamers.find_by_id(streamer_id) do
       conn
       |> assign(:streamer, streamer)
+      |> assign(:streamer_id, streamer_id)
     else
       _ ->
         conn

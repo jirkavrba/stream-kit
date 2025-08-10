@@ -1,3 +1,25 @@
 <Layouts.app flash={@flash} streamer={@streamer}>
-  <h1>StreamKit</h1>
+  <h1>Overlays</h1>
+
+  <%= for overlay <- @overlays do %>
+    <a href={~p"/share/overlay/#{overlay.url_token}"} target="_blank">
+      {overlay.url_token}
+    </a>
+  <% end %>
+
+  <form action={~p"/app/overlay/create"} method="post" class="card border border-light">
+    <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
+    <div class="card-body flex flex-row items-end">
+      <div>
+        <label>Template</label>
+        <select name="template" class="select" required>
+          <%= for template <- @overlay_templates do %>
+            <option value={template}>{template}</option>
+          <% end %>
+        </select>
+      </div>
+
+      <button class="btn btn-primary">Create overlay</button>
+    </div>
+  </form>
 </Layouts.app>
