@@ -9,6 +9,10 @@ defmodule StreamKitWeb.Router do
     plug :protect_from_forgery
     plug :put_secure_browser_headers
   end
+  
+  pipeline :auth do
+    plug ""
+  end
 
   pipeline :api do
     plug :accepts, ["json"]
@@ -17,7 +21,13 @@ defmodule StreamKitWeb.Router do
   scope "/", StreamKitWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    get "/", AuthController, :login
+    get "/auth/:provider", AuthController, :request
+    get "/auth/:provider/callback", AuthController, :callback
+  end
+
+  scope "/app", StreamKitWeb do
+    pipe_through [:browser, :auth]
   end
 
   # Other scopes may use custom stacks.
